@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ListenToWrite</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ListenToWrite</p>
+        <h1>把电脑正在播放的声音，写成清晰中文。</h1>
+        <p class="subcopy">准实时捕获 Windows 系统输出音频，切片上传到你配置的云端转写服务。</p>
+      </div>
+      <div class="status-card">
+        <span id="statusDot" class="status-dot"></span>
+        <div>
+          <p class="label">当前状态</p>
+          <strong id="statusText">待机，等待开始监听</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-deck">
+      <article class="panel meter-panel">
+        <div class="panel-head">
+          <div>
+            <p class="label">System Output</p>
+            <h2>电脑输出音频</h2>
+          </div>
+          <span id="providerPill" class="pill">Mock Provider</span>
+        </div>
+        <div class="meter" aria-label="音量可视化">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="actions">
+          <button id="startButton" class="primary">开始监听</button>
+          <button id="stopButton">暂停</button>
+          <button id="clearButton">清空文本</button>
+          <button id="exportButton">导出</button>
+        </div>
+      </article>
+
+      <article class="panel settings-panel">
+        <div class="panel-head">
+          <div>
+            <p class="label">Provider</p>
+            <h2>云端转写配置</h2>
+          </div>
+          <button id="testButton" class="ghost">测试</button>
+        </div>
+        <label class="switch-row">
+          <span>使用模拟 Provider</span>
+          <input id="useMock" type="checkbox" checked>
+        </label>
+        <label>
+          <span>Base URL</span>
+          <input id="baseUrl" type="url" value="https://api.openai.com/v1">
+        </label>
+        <label>
+          <span>API Key</span>
+          <input id="apiKey" type="password" placeholder="sk-...">
+        </label>
+        <div class="field-grid">
+          <label>
+            <span>Model</span>
+            <input id="model" type="text" value="gpt-4o-mini-transcribe">
+          </label>
+          <label>
+            <span>Language</span>
+            <input id="language" type="text" value="zh">
+          </label>
+        </div>
+        <button id="saveSettingsButton" class="wide">保存设置</button>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel transcript-panel">
+        <div class="panel-head">
+          <div>
+            <p class="label">Transcript Stream</p>
+            <h2>实时中文文本</h2>
+          </div>
+          <span id="segmentCount" class="pill">0 段</span>
+        </div>
+        <div id="transcript" class="transcript empty">
+          <p>点击“开始监听”后，中文转写会出现在这里。你也可以先使用模拟 Provider 体验界面流动感。</p>
+        </div>
+      </article>
+
+      <aside class="panel timeline-panel">
+        <div class="panel-head">
+          <div>
+            <p class="label">Activity</p>
+            <h2>处理轨迹</h2>
+          </div>
+        </div>
+        <ol id="timeline" class="timeline"></ol>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
