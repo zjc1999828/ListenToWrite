@@ -21,6 +21,7 @@ public sealed class TranscriptExportServiceTests
         var text = await File.ReadAllTextAsync(path);
         Assert.Contains("第一段中文。", text, StringComparison.Ordinal);
         Assert.Contains("第二段中文。", text, StringComparison.Ordinal);
-        Assert.Contains("[10:00:00]", text, StringComparison.Ordinal);
+        var expectedTime = segments[0].Timestamp.ToLocalTime().ToString("HH:mm:ss");
+        Assert.Contains($"[{expectedTime}]", text, StringComparison.Ordinal);
     }
 }

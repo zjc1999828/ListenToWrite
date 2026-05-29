@@ -168,7 +168,7 @@ public partial class MainWindow : Window
 
     private async Task TestProviderAsync()
     {
-        var provider = _settings.Provider.UseMockProvider
+        ITranscriptionProvider provider = _settings.Provider.UseMockProvider
             ? new MockTranscriptionProvider()
             : new OpenAiCompatibleTranscriptionProvider();
         var format = new WaveFormatInfo(16_000, 16, 1, 1);

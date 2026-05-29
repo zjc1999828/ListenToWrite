@@ -31,7 +31,7 @@ public sealed class TranscriptionOrchestratorTests
         await orchestrator.ProcessChunkAsync(CreateChunk(7, silent: false), CancellationToken.None);
 
         Assert.Single(provider.Requests);
-        var transcript = Assert.Single(events.Where(uiEvent => uiEvent.Type == "transcript"));
+        var transcript = Assert.Single(events, uiEvent => uiEvent.Type == "transcript");
         Assert.Contains("片段 7", transcript.Message, StringComparison.Ordinal);
     }
 
